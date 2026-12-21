@@ -6,7 +6,7 @@
 
 下载后双击 `huajianyue.html` 即可离线游玩。如果下载的是 ZIP 压缩包，先解压，再双击里面的 HTML 文件。
 
-如果看到 404，请在浏览器里登录有权访问该私有仓库的 GitHub 账号，再打开[游戏下载页](https://github.com/tuke684/huajianyue/releases/tag/v1.0.0)。
+无需登录 GitHub 即可下载。也可以在[游戏下载页](https://github.com/tuke684/huajianyue/releases/tag/v1.0.0)选择 HTML 文件或 ZIP 压缩包。
 
 推荐使用支持 WebGL 2 的 Chrome 或 Edge 浏览器。设备无法启动 3D 时，会自动打开六张实景照片。
 
