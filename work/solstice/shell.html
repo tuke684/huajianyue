@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no"><title>花间月 · 精灵之旅</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+body{margin:0;background:linear-gradient(#44518e,#f7b9ba,#406491);font:15px system-ui,"Microsoft YaHei",sans-serif;color:#fffaf2;overflow:hidden}
+canvas,main,aside,#boot{position:fixed;inset:0;width:100%;height:100%}main{pointer-events:none;--p:clamp(16px,2.6vw,46px)}
+main{background:radial-gradient(ellipse at 50% 45%,transparent 47%,#13143916 75%,#14153350 110%),linear-gradient(0deg,#17132b68,transparent 16%)}
+#boot,aside{display:grid;place-items:center;background:#192744bb;backdrop-filter:blur(14px);z-index:5}
+#boot{font:26px STKaiti,KaiTi,serif;letter-spacing:5px;background:linear-gradient(165deg,#253776,#815f94,#d89194);text-align:center}
+#boot small{display:block;margin:20px;font:14px system-ui;letter-spacing:3px}
+button{pointer-events:auto;border:1px solid #fff6e760;background:linear-gradient(120deg,#202e51a6,#34254e7d);box-shadow:0 3px 14px #0e123326;color:inherit;font:inherit;backdrop-filter:blur(14px);border-radius:100px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;padding:0}
+button:hover,button:focus-visible,button[aria-pressed=true]{background:#3b416bdb;border-color:#ffe4b5}
+svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px} [hidden]{display:none!important}
+nav,#loc,#bottom,#hint,#flight,#toast,#rise,#stick,#target{position:absolute}
+nav,#loc{top:max(var(--p),env(safe-area-inset-top))}nav{display:flex;right:var(--p);gap:10px}
+nav button,#rise button,#close{width:44px;height:44px}
+#loc{left:var(--p);border-radius:36px;padding:9px 21px 9px 11px;gap:11px;text-align:left}
+#loc svg{width:38px;height:38px;color:#ffe2a1;stroke-width:1}
+#name{font:600 21px STKaiti,KaiTi,serif;letter-spacing:3px}
+#count{display:block;font-size:11px;color:#ffe5c0;letter-spacing:1px;margin-top:3px}
+#bottom{bottom:max(var(--p),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+#auto{padding:0 23px;height:46px;gap:10px;white-space:nowrap;font-weight:500;letter-spacing:2px;border-color:#ffe4adab}
+#auto svg{color:#ffdfa4}#auto[aria-pressed=true]{color:#352442;background:#ffdfae}#auto[aria-pressed=true] svg{color:inherit}
+#hint,#flight{bottom:calc(var(--p) + 10px);font-size:13px;text-shadow:0 1px 4px #000,0 1px 9px #142040;letter-spacing:1px}
+#hint{left:var(--p)}#flight{right:var(--p)}
+kbd{display:inline-block;line-height:23px;border-radius:6px;border:1px solid #fff8;padding:0 6px;background:#23244355;font:inherit;line-height:23px;margin-right:4px}
+#toast,#target{top:15%;left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 8px #252243,0 2px 16px #17163c;white-space:nowrap}
+#toast{font:30px STKaiti,KaiTi,serif;letter-spacing:4px;transition:opacity .65s;opacity:0;isolation:isolate;text-shadow:0 1px 3px #28142a,0 2px 10px #202147}
+#toast:before{content:"";position:absolute;inset:-34px -58px;z-index:-1;background:radial-gradient(ellipse closest-side,#131b3dcc,#29214c77 56%,transparent)}
+#toast small{display:block;font:15px system-ui;letter-spacing:2px;margin-top:8px;color:#ffefcd}
+#target{font-size:14px;letter-spacing:1px;top:6%;padding:6px 14px;background:#20244661;border-radius:20px}
+section{position:relative;width:min(92vw,730px);padding:24px;border-radius:28px;background:linear-gradient(145deg,#18284fee,#423760e6);border:1px solid #fff5;text-align:center;max-height:96vh;max-height:96dvh;overflow:auto;touch-action:pan-y}
+section *{touch-action:pan-y}
+button:focus-visible{outline:2px solid #ffe09f;outline-offset:3px}
+h2{font:26px KaiTi,serif;letter-spacing:4px;margin:0 0 8px}p{margin:6px 0;color:#f6dfbe;line-height:1.9}#close{position:absolute;right:14px;top:14px;z-index:2}
+#map{position:relative;margin:10px auto;width:min(100%,64vh);aspect-ratio:1;background:radial-gradient(circle,#6578ae66,transparent 69%),repeating-radial-gradient(circle,transparent 0 16%,#bcc7ff26 16.1% 16.4%);border-radius:50%}
+#map svg{position:absolute;inset:0;width:100%;height:100%;opacity:.42}
+#map button{position:absolute;transform:translate(-50%,-50%);display:grid;gap:4px;font-size:clamp(11px,1.85vh,14px);white-space:nowrap;background:transparent;border:0;box-shadow:none;backdrop-filter:none;text-shadow:0 1px 4px #151334}
+#map button:before{content:"✧";color:#fff4d3;font-size:18px;line-height:18px}
+#map button.found:before{content:"✦";color:#ffdb7b;text-shadow:0 0 12px #ff9d35}
+#map button:hover{color:#ffdb7b;text-decoration:underline}
+#me{position:absolute;color:#a3ffff;transform:translate(-50%,-50%);pointer-events:none;text-shadow:0 0 9px cyan}
+#mapFoot{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,24px);margin:12px auto 0}
+#progress{white-space:nowrap;margin:0}
+#observe{gap:7px;min-height:41px;padding:5px 16px;color:#432c42;font-weight:600;font-size:14px;background:linear-gradient(132deg,#fff4d1,#ffd29e);border-color:#fff0c3}
+#observe:hover,#observe:focus-visible{background:#ffedc0}
+#observe svg{width:19px;height:19px}
+@media(max-width:365px),(max-height:600px){#mapFoot{margin-top:6px;gap:12px}#observe{padding:4px 10px;min-height:36px;font-size:13px}#progress{font-size:12px}}
+@media(min-width:701px) and (min-height:551px){#map{width:min(100%,62vh,calc(96dvh - 202px))}}
+#help{line-height:2}#help button{margin:18px auto 0;padding:8px 25px}
+#rise,#stick,#touchHint{display:none}
+@media(max-width:950px){#hint,#flight{display:none}}
+@media(max-width:470px){#map button{font-size:clamp(10px,3.05vw,13px)}}
+@media(pointer:coarse),(max-width:700px){
+ #stick,#rise{display:flex;bottom:max(24px,env(safe-area-inset-bottom));pointer-events:auto}
+ #stick{left:18px;width:106px;height:106px;border-radius:50%;border:1px solid #fff6;align-items:center;justify-content:center;background:#17274842}
+ #nub{width:46px;height:46px;border-radius:100%;background:#fffc;border:3px solid #ffffff68}
+ #rise{right:20px;gap:12px;flex-direction:column}#rise button{width:48px;height:48px}
+ #auto{font-size:13px;letter-spacing:1px;padding:0 12px;height:42px;gap:6px}
+ #bottom{bottom:max(28px,env(safe-area-inset-bottom));left:55%}
+ #hint,#flight{display:none}#touchHint{display:block}
+ #loc{gap:6px;padding:7px 13px 7px 7px}#name{font-size:17px}#count{font-size:10px}#loc svg{width:31px;height:31px}nav{gap:6px}nav button{width:39px;height:39px}
+ #target{top:100px}#toast{top:24%;font-size:24px}section{padding:18px 10px}p{font-size:13px}
+}
+@media(max-height:530px){section{padding:10px}#map{width:min(90vw,72vh)}h2{font-size:20px;margin:0}p{font-size:12px;margin:0}#target{top:6%}#toast{top:26%}}
+
+@media(max-width:355px){nav{gap:4px}nav button{width:34px;height:34px}#loc{padding:4px 8px;gap:4px}#loc svg{width:24px}#name{font-size:15px}}
+/* 收起操作层后，仍可拖动视角和继续漫游。 */
+main{transition:opacity .46s}
+.landscape main,.landscape main *{pointer-events:none;visibility:hidden;opacity:0}
+#hiddenTip{position:fixed;pointer-events:none;bottom:max(8vh,42px);left:50%;padding:9px 21px;transform:translateX(-50%);color:#fff2cd;border:1px solid #ffeccb6b;background:#23294396;backdrop-filter:blur(12px);font:14px system-ui;white-space:nowrap;letter-spacing:2px;border-radius:40px;animation:tipOut 3.1s both}
+@keyframes tipOut{0%{opacity:0}14%,74%{opacity:1}100%{opacity:0}}
+#boot{overflow:hidden;background:linear-gradient(180deg,#264785,#c67c8a);isolation:isolate}
+#boot:before{position:absolute;inset:-24px;content:"";background-image:var(--sky);background-size:cover;background-position:50% 80%;filter:blur(6px) brightness(.72);z-index:-2}
+#boot:after{position:absolute;inset:0;content:"";background:radial-gradient(ellipse at center,#2019374d,#1624446b),linear-gradient(0deg,#161e47bd,transparent 55%,#14224057);z-index:-1}
+#boot div{letter-spacing:.21em;font:clamp(28px,3vw,52px) STKaiti,KaiTi,serif;text-shadow:0 3px 12px #14173682}
+#boot small{letter-spacing:.19em;font-size:14px;margin:14px 0}
+#boot .medallion{display:block;margin:0 auto 28px;width:94px;height:94px;stroke-width:.7;color:#ffedbf;filter:drop-shadow(0 1px 8px #e29f61)}
+#boot .orbit{transform-origin:50px 50px;animation:turn 14s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+#boot .emblem{animation:breathe 2.42s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.59}to{opacity:1}}
+#map button{min-width:38px;min-height:38px}
+#map button:focus-visible{outline:2px solid #ffdf9f;outline-offset:5px}
+#help{font-size:15px;line-height:1.88}
+#help p{color:#ffdda2;margin-bottom:12px}
+#help .small{display:block;font-size:14px;margin-top:14px;color:#e3dcfb}
+@media(pointer:coarse){#help .small{display:none}}
+@media(max-width:700px){#target{top:82px}nav{gap:5px}nav button{width:38px;height:38px}#loc{padding:5px 11px 5px 7px}}
+@media(max-width:384px){main{--p:12px}nav{gap:4px}nav button{width:35px;height:35px}#loc{padding:4px 9px 4px 6px;gap:5px}#name{font-size:16px}#loc svg{width:26px}nav svg{width:19px;height:19px}}
+@media(max-width:350px){nav button{width:31px;height:31px}nav{gap:3px}#loc svg{width:21px}#name{font-size:15px}#loc{padding:5px 8px 5px 6px}#count{font-size:9px}#stick{width:92px;height:92px;left:10px}#rise{right:12px}#rise button{width:44px;height:44px}#bottom{left:54%}#auto{padding:0 9px}#toast small{font-size:13px}}
+@media(max-height:550px),(max-width:339px){
+ #map{display:grid;width:auto;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0;background:none;aspect-ratio:auto}
+ #map svg,#map #me{display:none}
+ #map button{position:static;transform:none;display:flex;gap:5px;padding:0 3px;border-radius:10px;font-size:13px;min-height:36px;line-height:1;background:#24213a66;border:1px solid #a49ec448}
+ #map button:before{font-size:14px}
+ #map button.found{border-color:#ecc99499;color:#ffdc96}
+ #target{top:5%}
+ #atlas h2{margin-top:4px;font-size:21px}
+ #atlas p{font-size:12px}
+ #close{top:8px;right:8px;width:38px;height:38px}
+}
+@media(max-height:550px) and (max-width:710px){#target{top:17%;font-size:12px}#toast{top:27%}}
+@media(max-width:490px) and (max-height:550px),(max-width:339px){#map{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#map button{font-size:11px;gap:2px}#target{top:79px}}
+@media(prefers-reduced-motion:reduce){#boot .orbit,#boot .emblem{animation:none}button,main{transition:none}}
+
+#postcards,#postcards img{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#111031}
+#postcards{z-index:9;display:grid;place-items:center}
+#postTools,#postMessage{position:absolute;border:1px solid #f6daae60;backdrop-filter:blur(17px);background:#162342b3;padding:10px 19px;letter-spacing:1px;border-radius:60px;color:#fff4d6}
+#postTools{bottom:max(24px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;padding:5px;font-size:16px}
+#postTools button{width:44px;height:44px;font:29px Georgia,serif;background:#16234280;line-height:1}
+#postMessage{top:max(24px,env(safe-area-inset-top));font-size:clamp(12px,2.9vw,14px);animation:tipOut 7s both;pointer-events:none}
+#postcards.quiet div{visibility:hidden}
+</style></head>
+<body><div id="boot" role="status"><div><svg class="medallion" aria-hidden="true" viewBox="0 0 100 100">
+ <g class="orbit"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="39" stroke-dasharray=".8 4.3"/>
+ <path fill="currentColor" d="M50 0l1.3 5.5L58 7l-6.7 1.3L50 14l-1.3-5.7L42 7l6.7-1.5zM50 86l1.3 5.5L58 93l-6.7 1.3L50 100l-1.3-5.7L42 93l6.7-1.5z"/>
+ <circle cx="7" cy="50" r="1.9" fill="currentColor"/><circle cx="93" cy="50" r="1.9" fill="currentColor"/></g>
+ <g class="emblem"><path d="M50 53Q44 31 18 31Q24 55 50 53Q23 57 32 69Q44 71 50 53M50 53Q56 31 82 31Q76 55 50 53Q77 57 68 69Q56 71 50 53M50 43L50 64M19 32Q35 38 50 53Q65 38 81 32" stroke-width="1.35"/><path fill="currentColor" d="M50 18l1.4 7.4L58 27l-6.6 1.6L50 36l-1.4-7.4L42 27l6.6-1.6z"/></g></svg>花间月<small>正在唤醒小精灵…</small></div></div>
+<canvas id="view" aria-label="精灵飞行世界"></canvas>
+<main>
+<button id="loc" title="打开星图 M" aria-label="打开星图"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M20 0v6m0 28v6M0 20h6m28 0h6M9 20l9-2 2-9 2 9 9 2-9 2-2 9-2-9z"/><path id="needle" fill="currentColor" d="M20 5l-4 15 4-3 4 3z"/></svg><div><span id="name">初樱岸</span><small id="count">星图</small></div></button>
+<nav>
+<button id="dusk" title="切换到星夜" aria-label="切换到星夜" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/><path d="M17 3v6m3-3h-6m-1 5v2m1-1h-2"/></svg><svg hidden viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="panorama" title="只看风景 H" aria-label="只看风景" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2.7" y="3.7" width="18.6" height="16.6" rx="3.3"/><circle cx="8" cy="9" r="1.62"/><path d="m3.4 17 4.5-4.1 3.6 3.2 5.5-6 4.1 4.7"/></svg></button>
+<button id="sound" title="音乐" aria-label="开启音乐"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5"/></svg><svg hidden viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg></button>
+<button id="info" title="怎么玩" aria-label="怎么玩"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.85q-1 .45-1 2M12 17h.01"/></svg></button>
+<button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><svg hidden viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></svg></button>
+</nav>
+<div id="target" hidden></div><div id="toast" aria-live="polite"></div>
+<div id="hint"><kbd>W A S D</kbd> 飞行　 拖动画面转向</div>
+<div id="bottom"><button id="auto"><svg viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg><span>自动漫游</span></button></div>
+<div id="flight"><kbd>空格</kbd> 上升　<kbd>Q</kbd> 下降　<kbd>Shift</kbd> 加速</div>
+<div id="stick"><div id="nub"></div></div>
+<div id="rise"><button aria-label="上升"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button aria-label="下降"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+</main>
+<div id="hiddenTip" hidden>轻点画面，回到精灵身边</div>
+<aside hidden aria-label="精灵之旅" role="dialog" aria-modal="true"><section>
+<button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<div id="atlas"><h2>花间月 · 星图</h2><p>点地名，精灵就会飞过去</p><div id="map"></div>
+<div id="mapFoot"><p id="progress"></p><button id="observe" title="在海上看流星"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m18 2 1.1 4.9L23 9l-4.2 1.2L17 15l-1.5-4.4L11 9l4.8-1.9zM11 12l-8 8m10-6-5 6M8 11l-5 5"/></svg>去看流星</button></div></div>
+<div id="help" hidden><h2>精灵之旅</h2><p>点「自动漫游」，就能看遍群岛。</p>点月亮看星夜，点太阳看晚霞。<br>点山景图标，静静看海。轻点画面就能回来。<br>点左上角的星图，选想去的地方。<br>飞到一座岛，就会点亮一颗星。<span class="small">W A S D 飞行　拖动画面转向<br>空格上升　Q 下降　Shift 加速<br>M 星图　N 切换天色　H 只看风景</span><span id="touchHint">左边圆盘控制飞行，右边箭头控制高低。</span><button id="home">回到樱花树下</button></div>
+</section></aside>
+<script>BUNDLE</script></body></html>

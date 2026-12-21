@@ -1,0 +1,26 @@
+# Build products, local dependencies and development experiments
+node_modules/
+.env*
+*.log
+.DS_Store
+Thumbs.db
+/outputs/*
+!/outputs/花间月·精灵之旅.html
+!/outputs/精灵之旅预览.png
+!/outputs/星夜海面.png
+/work/*
+!/work/package.json
+!/work/package-lock.json
+!/work/solstice/
+/work/solstice/check/
+/work/solstice/stage.html
+/work/solstice/before.html
+/work/solstice/fairy.js
+/work/solstice/serenity.css
+/work/solstice/*.cjs
+!/work/solstice/pack.cjs
+!/work/solstice/routes.cjs
+!/work/solstice/look.cjs
+!/work/solstice/album.cjs
+!/work/solstice/release.cjs
+!/work/solstice/journey.cjs
