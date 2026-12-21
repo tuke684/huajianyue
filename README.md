@@ -2,8 +2,13 @@
 
 从樱花树下出发，化身精灵，飞过晚霞中的海面、灯火通明的小镇和云端的城堡。
 
-**[下载《花间月 · 精灵之旅》](https://github.com/tuke684/huajianyue/raw/refs/heads/main/outputs/花间月·精灵之旅.html)**  
-下载后双击 HTML 文件，就可以离线游玩。推荐使用支持 WebGL 2 的 Chrome 或 Edge 浏览器。设备无法启动 3D 时，会自动打开六张实景照片。
+**[下载游戏（HTML）](https://github.com/tuke684/huajianyue/releases/download/v1.0.0/huajianyue.html)**　·　[备用下载（ZIP）](https://github.com/tuke684/huajianyue/releases/download/v1.0.0/huajianyue.zip)
+
+下载后双击 `huajianyue.html` 即可离线游玩。如果下载的是 ZIP 压缩包，先解压，再双击里面的 HTML 文件。
+
+如果看到 404，请在浏览器里登录有权访问该私有仓库的 GitHub 账号，再打开[游戏下载页](https://github.com/tuke684/huajianyue/releases/tag/v1.0.0)。
+
+推荐使用支持 WebGL 2 的 Chrome 或 Edge 浏览器。设备无法启动 3D 时，会自动打开六张实景照片。
 
 ![樱花树下的晚霞](outputs/精灵之旅预览.png)
 
